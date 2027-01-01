@@ -75,14 +75,14 @@ jobs:
           RUSTFLAGS: -C link-arg=-Wl,-z,max-page-size=16384
         run: cargo ndk -t arm64-v8a -o ../apps/mobile/android/app/src/main/jniLibs build --release
 
-      - name: Build Android arm64 debug APK
+      - name: Build Android arm64 release APK
         working-directory: apps/mobile
-        run: flutter build apk --debug --target-platform android-arm64
+        run: flutter build apk --release --target-platform android-arm64
 
-      - name: Upload debug APK
+      - name: Upload release APK
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: orbit-eagle-arm64-debug-apk
-          path: apps/mobile/build/app/outputs/flutter-apk/app-debug.apk
+          name: orbit-eagle-arm64-release-apk
+          path: apps/mobile/build/app/outputs/flutter-apk/app-release.apk
           retention-days: 14
           if-no-files-found: error
