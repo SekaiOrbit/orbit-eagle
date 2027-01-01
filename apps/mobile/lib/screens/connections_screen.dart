@@ -89,24 +89,20 @@ class ConnectionsScreen extends StatelessWidget {
             else if (connections.isEmpty)
               _EmptyConnectionsCard(onAddConnection: onAddConnection)
             else if (isTwoColumn)
-              GridView.builder(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemCount: connections.length,
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  crossAxisSpacing: t.space12,
-                  mainAxisSpacing: t.space12,
-                  childAspectRatio: 2.1,
-                ),
-                itemBuilder: (context, index) {
-                  final conn = connections[index];
-                  return ConnectionCard(
-                    connection: conn,
-                    onTap: () => onOpenConnection(conn),
-                    onDelete: () => onDeleteConnection(conn),
-                  );
-                },
+              Wrap(
+                spacing: t.space12,
+                runSpacing: t.space12,
+                children: [
+                  for (final conn in connections)
+                    SizedBox(
+                      width: ((constraints.maxWidth - (t.space16 * 2) - t.space12) / 2).floorToDouble(),
+                      child: ConnectionCard(
+                        connection: conn,
+                        onTap: () => onOpenConnection(conn),
+                        onDelete: () => onDeleteConnection(conn),
+                      ),
+                    ),
+                ],
               )
             else
               Column(
