@@ -1,0 +1,29 @@
+# Secrets, keys, and environment files
+.env
+.env.*
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+key.properties
+local.properties
+
+# Rust build & generated bridge files
+core/target/
+core/src/frb_generated.rs
+
+# Flutter & Dart
+.dart_tool/
+.packages
+.flutter-plugins
+.flutter-plugins-dependencies
+apps/mobile/.dart_tool/
+apps/mobile/build/
+apps/mobile/lib/src/rust/
+apps/mobile/android/.gradle/
+apps/mobile/android/app/src/main/jniLibs/
+apps/mobile/android/captures/
+*.iml
+.idea/
+.DS_Store
